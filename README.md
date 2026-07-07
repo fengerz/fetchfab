@@ -34,30 +34,32 @@ FetchFab - Fullstack pet-проект онлайн каталога трёхме
 
 3. Выполните установку зависимостей
 
-`sudo docker-compose -f docker-compose.dev.yml up --build -d php`
+`sudo docker compose -f docker-compose.dev.yml up --build -d php`
 
-`sudo docker-compose -f docker-compose.dev.yml exec php composer install`
+`sudo docker compose -f docker-compose.dev.yml exec php composer install`
 
-`sudo docker-compose -f docker-compose.dev.yml run --rm npm install`
+`sudo docker compose -f docker-compose.dev.yml up --build -d mysql`
+
+`sudo docker compose run --rm npm install`
 
 4. Выполните первичную инициализацию
 
-`sudo docker-compose -f docker-compose.dev.yml exec php /var/www/html/artisan key:generate`
+`sudo docker compose -f docker-compose.dev.yml exec php /var/www/html/artisan key:generate`
 
-`sudo docker-compose -f docker-compose.dev.yml exec php /var/www/html/artisan storage:link`
+`sudo docker compose -f docker-compose.dev.yml exec php /var/www/html/artisan storage:link`
 
-`sudo docker-compose -f docker-compose.dev.yml exec php /var/www/html/artisan migrate --seed`
+`sudo docker compose -f docker-compose.dev.yml exec php /var/www/html/artisan migrate --seed`
 
 5. Запустите docker-compose
 
-`sudo docker-compose -f docker-compose.dev.yml up --build -d`
+`sudo docker compose -f docker-compose.dev.yml up --build -d`
 
 ## Заполнение базы данных
 
 * Данная команда создаст 10 пользователей в базе данных
 * Каждому пользователю будет выдано 10 собственных моделей, 10 понравившихся моделей, 2 коллекции моделей и 10 комментариев
 
-`sudo docker-compose -f docker-compose.dev.yml exec php /var/www/html/artisan db:seed --class=FactorySeeder`
+`sudo docker compose -f docker-compose.dev.yml exec php /var/www/html/artisan db:seed --class=FactorySeeder`
 
 *Примечание: при возникновении ошибки, повторить вызов команды*
 
@@ -69,9 +71,7 @@ FetchFab - Fullstack pet-проект онлайн каталога трёхме
 
 * Команды для запуска сборки
 
-`sudo docker-compose run --rm npm run build`
-
-`sudo docker-compose up --build -d`
+`sudo docker compose up --build -d`
 
 ## Получение бесплатного SSL сертификата
 
@@ -79,7 +79,7 @@ FetchFab - Fullstack pet-проект онлайн каталога трёхме
 
 * Выполнить команду
 
-`sudo docker-compose exec certbot certbot certonly`
+`sudo docker compose exec certbot certbot certonly`
 
 * Укажите домены для которых требуется получить сертификат, например, fetchfab.ru www.fetchfab.ru api.fetchfab.ru
 * В качестве метода проверки подлинности выберите вариант webroot
@@ -91,6 +91,6 @@ FetchFab - Fullstack pet-проект онлайн каталога трёхме
 
 * В случае возникновения ошибок, связанных с Cross-Origin Resource Sharing (CORS) измените значение переменной *allowed_origins* в файле backend/config/cors.php
 
-* В случае возникновения ошибки при запуске Docker контейнеров "sudo: docker-compose: command not found" следует использовать команду "docker compose" вместо "docker-compose"
+* В случае возникновения ошибки при запуске Docker контейнеров "sudo: docker compose: command not found" следует использовать команду "docker-compose" вместо "docker-compose"
 
 * В случае возникновения ошибки при сборке контейнеров при подключении к серверу/WSL через Visual Studio Code, используя расширение Remote-SSH, следует разорвать подключение и соединиться с сервером через простой терминал. После сборки можно снова использовать прежний способ подключения
