@@ -73,6 +73,11 @@ services:
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     restart: always
+    volumes:
+      # Отключает OPcache в контейнере: образ есть только в версии linux/amd64,
+      # на arm64 он работает под qemu, и opcache.so падает с
+      # "undefined symbol: zend_interned_strings_set_request_storage_handlers" (выход 127).
+      - ./config/phpmyadmin/no-opcache.ini:/usr/local/etc/php/conf.d/docker-php-ext-opcache.ini:ro
     ports:
       - 8185:80
     depends_on:
